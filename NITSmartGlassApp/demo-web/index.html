@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIT Smart Glass - Interactive Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">👓</span>
+                    NIT Smart Glass
+                </h1>
+                <div class="status-indicators">
+                    <div class="indicator" id="ai-status" title="AI Status">
+                        <i class="material-icons">psychology</i>
+                    </div>
+                    <div class="indicator" id="bluetooth-status" title="Bluetooth Status">
+                        <i class="material-icons">bluetooth</i>
+                    </div>
+                    <div class="indicator" id="voice-status" title="Voice Status">
+                        <i class="material-icons">mic</i>
+                    </div>
+                    <div class="indicator" id="vision-status" title="Vision Status">
+                        <i class="material-icons">visibility</i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2 class="hero-title">Complete AR Smart Glass Control System</h2>
+                <p class="hero-description">
+                    Experience the power of offline AI, speech recognition, object detection, and seamless phone integration 
+                    in one unified smart glass application.
+                </p>
+                
+                <!-- Control Panel -->
+                <div class="control-panel">
+                    <button class="control-btn" id="voice-control" data-feature="voice">
+                        <i class="material-icons">mic</i>
+                        <span>Voice Control</span>
+                        <div class="status-dot"></div>
+                    </button>
+                    
+                    <button class="control-btn" id="vision-control" data-feature="vision">
+                        <i class="material-icons">visibility</i>
+                        <span>Object Detection</span>
+                        <div class="status-dot"></div>
+                    </button>
+                    
+                    <button class="control-btn" id="bluetooth-control" data-feature="bluetooth">
+                        <i class="material-icons">bluetooth</i>
+                        <span>Smart Glasses</span>
+                        <div class="status-dot"></div>
+                    </button>
+                    
+                    <button class="control-btn" id="phone-control" data-feature="phone">
+                        <i class="material-icons">smartphone</i>
+                        <span>Phone Control</span>
+                        <div class="status-dot"></div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Features Grid -->
+            <section class="features">
+                <div class="features-grid">
+                    <!-- AI Chatbot -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="material-icons">psychology</i>
+                        </div>
+                        <h3>Offline AI Chatbot</h3>
+                        <p>Runs locally using GGUF format LLMs (Phi-3, Mistral, LLaMA). Complete privacy with no internet required.</p>
+                        <ul>
+                            <li>Natural conversation</li>
+                            <li>Context-aware responses</li>
+                            <li>Personal assistant tasks</li>
+                        </ul>
+                    </div>
+
+                    <!-- Speech Recognition -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="material-icons">record_voice_over</i>
+                        </div>
+                        <h3>Speech-to-Text & TTS</h3>
+                        <p>Real-time voice commands with offline speech processing. Responds through bone conduction speakers.</p>
+                        <ul>
+                            <li>Continuous listening</li>
+                            <li>Offline processing</li>
+                            <li>Multi-language support</li>
+                        </ul>
+                    </div>
+
+                    <!-- Object Detection -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="material-icons">visibility</i>
+                        </div>
+                        <h3>Object & Person Recognition</h3>
+                        <p>TensorFlow Lite powered detection with YOLO and FaceNet models for real-time environment awareness.</p>
+                        <ul>
+                            <li>80+ object classes</li>
+                            <li>Face recognition database</li>
+                            <li>Real-time processing</li>
+                        </ul>
+                    </div>
+
+                    <!-- Phone Control -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="material-icons">smartphone</i>
+                        </div>
+                        <h3>Phone Integration</h3>
+                        <p>Seamless control of phone functions through voice commands and gestures.</p>
+                        <ul>
+                            <li>Make/answer calls</li>
+                            <li>Send messages</li>
+                            <li>Control music & apps</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bluetooth & Gestures -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="material-icons">bluetooth</i>
+                        </div>
+                        <h3>Bluetooth & Gestures</h3>
+                        <p>ESP32-powered gesture recognition with touch sensors for hands-free control.</p>
+                        <ul>
+                            <li>Tap & swipe gestures</li>
+                            <li>Hardware monitoring</li>
+                            <li>Battery status</li>
+                        </ul>
+                    </div>
+
+                    <!-- AR Overlay -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="material-icons">view_in_ar</i>
+                        </div>
+                        <h3>AR Overlay Display</h3>
+                        <p>Micro OLED display shows AI responses, object labels, and real-time information overlays.</p>
+                        <ul>
+                            <li>Object bounding boxes</li>
+                            <li>Person name tags</li>
+                            <li>AI response display</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Demo -->
+            <section class="demo-section">
+                <h2 class="section-title">Interactive Demo</h2>
+                
+                <!-- AI Chat Interface -->
+                <div class="demo-container">
+                    <div class="chat-container" id="chat-container">
+                        <div class="chat-header">
+                            <i class="material-icons">psychology</i>
+                            <span>AI Assistant</span>
+                            <div class="typing-indicator" id="typing-indicator">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message ai-message">
+                                <div class="message-content">
+                                    <p>Hello! I'm your NIT Smart Glass AI assistant. I can help you with voice commands, describe what you see, control your phone, and more. Try saying something like:</p>
+                                    <ul>
+                                        <li>"What do you see?"</li>
+                                        <li>"Call Mom"</li>
+                                        <li>"Play music"</li>
+                                        <li>"Take a photo"</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chat-input" placeholder="Type a command or question..." />
+                            <button id="voice-btn" title="Voice Input">
+                                <i class="material-icons">mic</i>
+                            </button>
+                            <button id="send-btn">
+                                <i class="material-icons">send</i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Detection Demo -->
+                    <div class="detection-demo">
+                        <div class="camera-view">
+                            <div class="camera-frame">
+                                <div class="detection-overlays" id="detection-overlays">
+                                    <!-- Simulated object detections -->
+                                    <div class="detection-box object-detection" style="top: 20%; left: 30%; width: 25%; height: 15%;">
+                                        <div class="detection-label">Person (89%)</div>
+                                    </div>
+                                    <div class="detection-box object-detection" style="top: 45%; left: 10%; width: 20%; height: 25%;">
+                                        <div class="detection-label">Laptop (76%)</div>
+                                    </div>
+                                    <div class="detection-box face-detection" style="top: 15%; left: 35%; width: 15%; height: 20%;">
+                                        <div class="detection-label">John Doe</div>
+                                    </div>
+                                </div>
+                                <div class="camera-info">
+                                    <i class="material-icons">camera_alt</i>
+                                    <span>Live Camera Feed Simulation</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detection-controls">
+                            <button class="demo-btn" id="simulate-detection">
+                                <i class="material-icons">refresh</i>
+                                New Detection
+                            </button>
+                            <button class="demo-btn" id="clear-detections">
+                                <i class="material-icons">clear</i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Status -->
+            <section class="system-status">
+                <h2 class="section-title">System Status</h2>
+                <div class="status-grid">
+                    <div class="status-card">
+                        <div class="status-icon">
+                            <i class="material-icons">battery_std</i>
+                        </div>
+                        <div class="status-info">
+                            <span class="status-label">Battery</span>
+                            <span class="status-value" id="battery-level">85%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="status-card">
+                        <div class="status-icon">
+                            <i class="material-icons">memory</i>
+                        </div>
+                        <div class="status-info">
+                            <span class="status-label">Memory</span>
+                            <span class="status-value" id="memory-usage">62%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="status-card">
+                        <div class="status-icon">
+                            <i class="material-icons">thermostat</i>
+                        </div>
+                        <div class="status-info">
+                            <span class="status-label">Temperature</span>
+                            <span class="status-value" id="temperature">36°C</span>
+                        </div>
+                    </div>
+                    
+                    <div class="status-card">
+                        <div class="status-icon">
+                            <i class="material-icons">wifi_tethering</i>
+                        </div>
+                        <div class="status-info">
+                            <span class="status-label">Connection</span>
+                            <span class="status-value" id="connection-status">Connected</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Specs -->
+            <section class="tech-specs">
+                <h2 class="section-title">Technical Architecture</h2>
+                <div class="specs-container">
+                    <div class="spec-category">
+                        <h3>AI & Processing</h3>
+                        <ul>
+                            <li>Local LLM (Phi-3, Mistral, LLaMA)</li>
+                            <li>GGUF format quantization</li>
+                            <li>Offline speech processing (Whisper.cpp)</li>
+                            <li>Context-aware responses</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-category">
+                        <h3>Computer Vision</h3>
+                        <ul>
+                            <li>TensorFlow Lite models</li>
+                            <li>YOLO object detection</li>
+                            <li>FaceNet person recognition</li>
+                            <li>Real-time processing</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-category">
+                        <h3>Hardware Integration</h3>
+                        <ul>
+                            <li>ESP32 Bluetooth module</li>
+                            <li>Gesture/touch sensors</li>
+                            <li>Micro OLED display</li>
+                            <li>Bone conduction audio</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-category">
+                        <h3>Privacy & Security</h3>
+                        <ul>
+                            <li>100% offline operation</li>
+                            <li>Local data processing</li>
+                            <li>No cloud dependencies</li>
+                            <li>User-controlled face database</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>NIT Smart Glass</h3>
+                    <p>Complete AR Smart Glass Control System</p>
+                    <p>Combining AI, computer vision, and seamless phone integration</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Features</h4>
+                    <ul>
+                        <li>Offline AI Chatbot</li>
+                        <li>Speech Recognition</li>
+                        <li>Object Detection</li>
+                        <li>Phone Integration</li>
+                        <li>Gesture Control</li>
+                        <li>AR Display</li>
+                    </ul>
+                </div>
+                <div class="footer-tech">
+                    <h4>Technology</h4>
+                    <ul>
+                        <li>React Native</li>
+                        <li>TensorFlow Lite</li>
+                        <li>GGUF LLMs</li>
+                        <li>ESP32 Bluetooth</li>
+                        <li>Offline Processing</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 NIT Smart Glass Team. Open source project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

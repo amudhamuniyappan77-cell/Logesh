@@ -1,0 +1,21 @@
+{
+  "name": "nit-smart-glass-web-demo",
+  "version": "1.0.0",
+  "description": "NIT Smart Glass Web Demo - Interactive demonstration of the AR Smart Glass features",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "dev": "python3 -m http.server 8080",
+    "build": "echo 'Static files ready for deployment'"
+  },
+  "keywords": [
+    "smart-glass",
+    "ar",
+    "ai-chatbot",
+    "speech-recognition",
+    "object-detection",
+    "demo"
+  ],
+  "author": "NIT Smart Glass Team",
+  "license": "MIT"
+}
